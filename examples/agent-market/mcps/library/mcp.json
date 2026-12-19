@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "library",
+  "version": "1.0.0",
+  "requires_plugins": [],
+  "mcp": {
+    "transport": "http",
+    "url": "https://library.example.org/mcp",
+    "credential_ref": "library"
+  }
+}

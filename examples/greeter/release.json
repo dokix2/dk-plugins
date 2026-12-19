@@ -1,0 +1,5 @@
+{
+  "id": "greeter",
+  "description": "Return a greeting from a terminal or a structured request.",
+  "requires_plugins": []
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "save-notes",
+  "version": "1.0.0",
+  "requires_plugins": [
+    { "id": "notebook", "from": "marketplace", "min": "1.0.0", "before": "2.0.0" }
+  ],
+  "hook": {
+    "events": { "claude": "Stop" },
+    "launch": { "plugin": "notebook", "args": ["save-notes"] }
+  }
+}

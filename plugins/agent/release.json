@@ -1,0 +1,5 @@
+{
+  "id": "agent",
+  "description": "Manage selected global agent skills, hooks and MCP connections.",
+  "requires_plugins": []
+}

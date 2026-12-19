@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: dk-plugins
+      - name: Check out the compatible dk host
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: dokix2/dk
+          ref: v0.1.0
+          path: dk
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.26.12'
+          cache-dependency-path: |
+            dk/go.sum
+            dk-plugins/plugins/agent/go.sum
+            dk-plugins/tools/release/go.sum
+      - name: Fetch dependencies
+        run: |
+          for dir in dk dk-plugins/sdk dk-plugins/plugins/agent dk-plugins/tools/release; do
+            (cd "$dir" && go mod download)
+          done
+      - name: Verify the SDK, agent, release tooling and example market
+        working-directory: dk-plugins
+        run: ./verify-local.sh ../dk

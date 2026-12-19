@@ -1,0 +1,47 @@
+{
+  "schema": 4,
+  "name": "dk-plugins",
+  "plugins": [
+    {
+      "schema": 4,
+      "capabilities": {
+        "commands": {
+          "version": 1,
+          "actions": {
+            "help": "read",
+            "plugin.version": "read",
+            "publish": "review",
+            "validate": "read",
+            "version": "review"
+          }
+        },
+        "management": {
+          "version": 1
+        }
+      },
+      "id": "agent",
+      "version": "0.1.0",
+      "protocol": 1,
+      "platforms": {
+        "darwin-amd64": {
+          "source": "github-release:dokix2/dk-plugins/agent-v0.1.0/dk-agent_darwin_amd64",
+          "sha256": "f4fd1a6c76c27599cb47a0f8c84f760717e04417fdca9ab689283323e4da8ae6"
+        },
+        "darwin-arm64": {
+          "source": "github-release:dokix2/dk-plugins/agent-v0.1.0/dk-agent_darwin_arm64",
+          "sha256": "f7f30e13186df66284ab8d97dab1c14a85462d18c906f7574cb2fc04843d8af0"
+        },
+        "linux-amd64": {
+          "source": "github-release:dokix2/dk-plugins/agent-v0.1.0/dk-agent_linux_amd64",
+          "sha256": "c1a7971d1c6ad108caa69458ba9eea3931236cdb29e9a1dc23a6d417e74908ae"
+        },
+        "linux-arm64": {
+          "source": "github-release:dokix2/dk-plugins/agent-v0.1.0/dk-agent_linux_arm64",
+          "sha256": "cf675adc337df93701ee318d3fb919eb99bd7040a3b2ce19c0af15ac807f0547"
+        }
+      },
+      "requires_plugins": [],
+      "description": "Manage selected global agent skills, hooks and MCP connections."
+    }
+  ]
+}
